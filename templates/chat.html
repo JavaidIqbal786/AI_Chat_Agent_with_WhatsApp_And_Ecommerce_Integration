@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Chat — AI Chat Agent{% endblock %}
+
+{% block content %}
+<div class="chat-layout">
+
+    <aside class="chat-sidebar">
+        <button class="btn btn-primary sidebar-btn" id="new-chat-btn">
+            ✨ New Chat
+        </button>
+
+        <div class="sidebar-sessions">
+            <p class="sidebar-label">Previous Chats</p>
+            <div id="session-list" class="session-list"></div>
+        </div>
+
+        <div class="sidebar-profile">
+            <button class="profile-menu-btn" id="profile-menu-btn" type="button">
+                {% if session.get('user_pic') %}
+                <img class="profile-menu-avatar" src="{{ session.get('user_pic') }}" alt="Profile" referrerpolicy="no-referrer">
+                {% else %}
+                <span class="profile-menu-avatar">👤</span>
+                {% endif %}
+                <span class="profile-menu-name">Profile</span>
+                <span class="profile-menu-caret">▾</span>
+            </button>
+            <div class="profile-dropdown hidden" id="profile-dropdown">
+                <div class="profile-dropdown-user">{{ session.get('user_name', 'User') }}</div>
+                <a href="/settings">⚙️ Integration Settings</a>
+                <a href="/premium">⭐ Premium Settings</a>
+                <a href="/auth/logout">🚪 Logout</a>
+            </div>
+        </div>
+    </aside>
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+            <h2>💬 Chat with AI Assistant</h2>
+            <div class="message-counter" id="message-counter">
+                <span>Messages:</span>
+                <span class="count" id="message-count">{{ usage.count if usage else 0 }}</span>
+                <span>/</span>
+                <span id="message-limit">{{ limit if limit and limit > 0 else '∞' }}</span>
+            </div>
+        </div>
+
+        <div class="warning-banner hidden" id="warning-banner"></div>
+
+        <div class="chat-messages" id="chat-messages">
+
+            <button class="load-more-btn hidden" id="load-more-btn">
+                ⬆ Load older messages
+            </button>
+
+            <div class="typing-indicator hidden" id="typing-indicator">
+                <div class="message-avatar">🤖</div>
+                <div class="message-bubble typing-bubble">
+                    <div class="dots">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="upgrade-banner" id="upgrade-banner">
+            🚀 You've used all your free messages today!
+            <a href="/premium">Upgrade to Premium</a> for unlimited access.
+        </div>
+
+        <div class="chat-input-bar">
+            <input
+                type="text"
+                id="message-input"
+                placeholder="Type your message..."
+                autocomplete="off"
+                maxlength="4000"
+            >
+            <button class="send-btn" id="send-btn">
+                <span class="btn-text">Send</span>
+                <span>➤</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay hidden" id="limit-modal">
+    <div class="modal-content">
+        <button class="modal-close" id="limit-modal-close">&times;</button>
+        <div class="modal-icon">🚀</div>
+        <h2>Daily Limit Reached</h2>
+        <p>You've used all <strong>{{ limit if limit and limit > 0 else 100 }}</strong> of your free messages today.</p>
+        <p>Upgrade to <strong>Premium</strong> for unlimited conversations!</p>
+        <div class="modal-actions">
+            <a href="/premium" class="btn btn-primary btn-lg">Upgrade to Premium</a>
+            <button class="btn btn-outline" id="limit-modal-dismiss">Maybe Later</button>
+        </div>
+        <p class="modal-note">Your messages reset at midnight UTC.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
