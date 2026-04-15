@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+
+{% block title %}Upgrade to Premium — AI Chat Agent{% endblock %}
+
+{% block content %}
+<div class="premium-container">
+
+    <h1>⭐ Upgrade Your Plan</h1>
+    <p class="subtitle">
+        Unlock more conversations, integrations, and priority support.
+    </p>
+
+    <div class="pricing-cards">
+        <div class="pricing-card">
+            <h3>🆓 Free</h3>
+            <div class="price">$0 <span>/ month</span></div>
+            <ul>
+                <li>100 messages per day</li>
+                <li>AI Chat (GPT-class model)</li>
+                <li>Conversation history</li>
+                <li>Basic support</li>
+            </ul>
+            <button class="btn btn-outline btn-lg plan-select-btn" disabled>
+                Current Plan
+            </button>
+        </div>
+
+        <div class="pricing-card featured">
+            <h3>🚀 Pro</h3>
+            <div class="price">$9.99 <span>/ month</span></div>
+            <ul>
+                <li>1,000 messages per day</li>
+                <li>Priority AI response speed</li>
+                <li>Full conversation history</li>
+                <li>WhatsApp integration</li>
+                <li>Email support</li>
+            </ul>
+            <button
+                class="btn btn-primary btn-lg plan-select-btn"
+                type="button"
+                data-plan-select="pro"
+                data-plan-name="Pro"
+                data-plan-price="9.99"
+            >
+                Select Pro
+            </button>
+        </div>
+
+        <div class="pricing-card">
+            <h3>🏢 Business</h3>
+            <div class="price">$29.99 <span>/ month</span></div>
+            <ul>
+                <li>Unlimited messages per day</li>
+                <li>Priority AI response speed</li>
+                <li>Full history & export</li>
+                <li>WhatsApp integration</li>
+                <li>E-commerce integration</li>
+                <li>Priority support</li>
+            </ul>
+            <button
+                class="btn btn-primary btn-lg plan-select-btn"
+                type="button"
+                data-plan-select="business"
+                data-plan-name="Business"
+                data-plan-price="29.99"
+            >
+                Select Business
+            </button>
+        </div>
+    </div>
+
+    <section class="demo-checkout" id="demo-checkout">
+        <div class="demo-checkout-header">
+            <h2>Demo Checkout</h2>
+            <p>Choose a plan and test a simulated payment flow. No real money is charged.</p>
+        </div>
+
+        <form id="demo-payment-form" novalidate>
+            <div class="demo-checkout-grid">
+                <div class="checkout-summary-card">
+                    <p class="checkout-kicker">Selected Plan</p>
+                    <h3 id="selected-plan-name">Pro</h3>
+                    <p class="selected-plan-price" id="selected-plan-price">$9.99 / month</p>
+                    <p class="checkout-helper">This is a demo transaction for UI and flow testing.</p>
+                </div>
+
+                <div class="checkout-form-card">
+                    <p class="checkout-kicker">Payment Method</p>
+                    <div class="payment-method-options">
+                        <label class="payment-option active" for="pm-card">
+                            <input type="radio" id="pm-card" name="payment_method" value="card" checked>
+                            <span>💳 Card</span>
+                        </label>
+                        <label class="payment-option" for="pm-paypal">
+                            <input type="radio" id="pm-paypal" name="payment_method" value="paypal">
+                            <span>🅿️ PayPal</span>
+                        </label>
+                        <label class="payment-option" for="pm-upi">
+                            <input type="radio" id="pm-upi" name="payment_method" value="upi">
+                            <span>📱 UPI</span>
+                        </label>
+                    </div>
+
+                    <div class="payment-method-fields" data-method-fields="card">
+                        <div class="form-group">
+                            <label for="demo-card-name">Cardholder Name</label>
+                            <input id="demo-card-name" type="text" placeholder="John Doe" autocomplete="off" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="demo-card-number">Card Number</label>
+                            <input id="demo-card-number" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="19" autocomplete="off" required>
+                        </div>
+                        <div class="checkout-inline-grid">
+                            <div class="form-group">
+                                <label for="demo-card-expiry">Expiry</label>
+                                <input id="demo-card-expiry" type="text" inputmode="numeric" placeholder="MM/YY" maxlength="5" autocomplete="off" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="demo-card-cvv">CVV</label>
+                                <input id="demo-card-cvv" type="password" inputmode="numeric" placeholder="123" maxlength="4" autocomplete="off" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-method-fields hidden" data-method-fields="paypal">
+                        <div class="form-group">
+                            <label for="demo-paypal-email">PayPal Email</label>
+                            <input id="demo-paypal-email" type="email" placeholder="name@example.com" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="payment-method-fields hidden" data-method-fields="upi">
+                        <div class="form-group">
+                            <label for="demo-upi-id">UPI ID</label>
+                            <input id="demo-upi-id" type="text" placeholder="name@bank" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-actions">
+                <button class="btn btn-primary btn-lg" id="pay-demo-btn" type="submit">Pay $9.99 (Demo)</button>
+                <p class="checkout-disclaimer">Demo mode: payment is simulated and no external gateway is called.</p>
+            </div>
+
+            <div class="checkout-result hidden" id="checkout-result"></div>
+        </form>
+    </section>
+
+    <div class="comparison-table-wrapper">
+        <h2 class="text-center mb-3 mt-4">Feature Comparison</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Free</th>
+                    <th>Pro</th>
+                    <th>Business</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Daily messages</td>
+                    <td>100</td>
+                    <td>1,000</td>
+                    <td>Unlimited</td>
+                </tr>
+                <tr>
+                    <td>AI Chat</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>Conversation history</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>Priority speed</td>
+                    <td>—</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>WhatsApp integration</td>
+                    <td>—</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>E-commerce integration</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>Export conversations</td>
+                    <td>—</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>Support</td>
+                    <td>Community</td>
+                    <td>Email</td>
+                    <td>Priority</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="faq-section">
+        <h2 class="text-center mb-3">Frequently Asked Questions</h2>
+
+        <div class="settings-section faq-item">
+            <h3>When does my free limit reset?</h3>
+            <p class="text-muted">
+                Your daily message count resets at midnight UTC every day. You'll get a fresh 100 messages each day on the free tier.
+            </p>
+        </div>
+
+        <div class="settings-section faq-item">
+            <h3>Can I cancel my subscription?</h3>
+            <p class="text-muted">
+                Yes! You can cancel anytime. Your features remain active until the end of your billing period.
+            </p>
+        </div>
+
+        <div class="settings-section faq-item">
+            <h3>What payment methods are accepted?</h3>
+            <p class="text-muted">
+                For this demo, you can test Card, PayPal, and UPI flows directly in the Demo Checkout section.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/premium.js') }}"></script>
+{% endblock %}

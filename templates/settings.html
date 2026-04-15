@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+
+{% block title %}Settings — AI Chat Agent{% endblock %}
+
+{% block content %}
+<div class="settings-container settings-pro-layout">
+
+    <!-- Page Header -->
+    <section class="settings-page-header">
+        <div class="header-content">
+            <p class="settings-kicker">Configuration</p>
+            <h1>Integration Hub</h1>
+            <p class="header-subtitle">Connect and manage your communication channels and store integrations. All API credentials are encrypted and secure.</p>
+        </div>
+    </section>
+
+    <!-- Status Overview -->
+    <div class="integration-status-grid">
+        <div class="status-card whatsapp-card">
+            <div class="status-icon whatsapp">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+            </div>
+            <div class="status-info">
+                <h3 class="status-title">WhatsApp Cloud API</h3>
+                {% if wa_settings and wa_settings.is_active %}
+                <div class="status-badge connected">✓ Connected</div>
+                {% else %}
+                <div class="status-badge disconnected">○ Not Connected</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="status-card ecommerce-card">
+            <div class="status-icon ecommerce">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <circle cx="12" cy="5" r="1"></circle>
+                    <circle cx="12" cy="19" r="1"></circle>
+                </svg>
+            </div>
+            <div class="status-info">
+                <h3 class="status-title">E-commerce Platform</h3>
+                {% if ec_settings and ec_settings.is_active %}
+                <div class="status-badge connected">✓ Connected</div>
+                {% else %}
+                <div class="status-badge disconnected">○ Not Connected</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Integration Section -->
+    <section class="integration-card" id="whatsapp-section">
+        <div class="card-header">
+            <div class="card-header-content">
+                <h2 class="card-title">
+                    <span class="card-icon">💬</span>
+                    WhatsApp Cloud API
+                </h2>
+                <p class="card-description">Configure your Meta WhatsApp Business account for messaging and product replies.</p>
+            </div>
+            {% if wa_settings and wa_settings.is_active %}
+            <span class="connect-badge active">Connected</span>
+            {% else %}
+            <span class="connect-badge inactive">Disconnected</span>
+            {% endif %}
+        </div>
+
+        <div class="card-body">
+            <form id="whatsapp-form" onsubmit="saveWhatsAppSettings(event)">
+                <div class="form-section">
+                    <div class="section-guide">
+                        <h3>API Credentials</h3>
+                        <p>Provide your Meta WhatsApp credentials. These are required to send and receive messages through WhatsApp Cloud API.</p>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="wa-phone">
+                                <span class="label-text">Meta Phone Number ID</span>
+                                <span class="label-required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input
+                                    type="text"
+                                    id="wa-phone"
+                                    name="phone_number"
+                                    placeholder="1234567890123"
+                                    inputmode="numeric"
+                                    pattern="[0-9]{10,20}"
+                                    value="{{ wa_settings.phone_number if wa_settings and wa_settings.phone_number else '' }}"
+                                    autocomplete="off"
+                                    required
+                                >
+                                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <span class="help-text">📍 Find this in Meta Business Account > WhatsApp > API Setup</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="wa-api-key">
+                                <span class="label-text">Permanent Access Token</span>
+                                <span class="label-required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input
+                                    type="password"
+                                    id="wa-api-key"
+                                    name="api_key"
+                                    placeholder="Enter or update token"
+                                    value="{{ wa_settings.api_key_masked if wa_settings and wa_settings.api_key_masked else '' }}"
+                                    data-saved-masked="{{ wa_settings.api_key_masked if wa_settings and wa_settings.api_key_masked else '' }}"
+                                    autocomplete="off"
+                                >
+                                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </div>
+                            <span class="help-text">🔐 Create in Meta Business Settings > System Users > Generate Token. Leave blank to keep existing.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="wa-test-recipient">
+                                <span class="label-text">Test Recipient (Optional)</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input
+                                    type="text"
+                                    id="wa-test-recipient"
+                                    name="wa_test_recipient"
+                                    placeholder="923001234567"
+                                    inputmode="numeric"
+                                    pattern="[0-9]{10,20}"
+                                    value="{{ wa_test_recipient if wa_test_recipient else '' }}"
+                                    autocomplete="off"
+                                >
+                                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <span class="help-text">Use a customer/tester WhatsApp number (not your business number) for connection tests.</span>
+                            {% if wa_webhook_public_base_url %}
+                            <span class="help-text">Current webhook base URL: {{ wa_webhook_public_base_url }}</span>
+                            {% else %}
+                            <span class="help-text">Set WHATSAPP_WEBHOOK_PUBLIC_BASE_URL in .env to enable callback health checks.</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="submit" class="btn btn-primary btn-lg" id="wa-save-btn">
+                        <span>Save Credentials</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="wa-test-btn" onclick="testWhatsApp()">
+                        <span>Test Connection</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="wa-health-btn" onclick="healthWhatsApp()">
+                        <span>Health Check</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- E-commerce Integration Section -->
+    <section class="integration-card" id="ecommerce-section">
+        <div class="card-header">
+            <div class="card-header-content">
+                <h2 class="card-title">
+                    <span class="card-icon">🛒</span>
+                    E-commerce Platform
+                </h2>
+                <p class="card-description">Connect your store to enable product lookup and real-time inventory in conversations.</p>
+            </div>
+            {% if ec_settings and ec_settings.is_active %}
+            <span class="connect-badge active">Connected</span>
+            {% else %}
+            <span class="connect-badge inactive">Disconnected</span>
+            {% endif %}
+        </div>
+
+        <div class="card-body">
+            <form id="ecommerce-form" onsubmit="saveEcommerceSettings(event)">
+                <div class="form-section">
+                    <div class="section-guide">
+                        <h3>Store Configuration</h3>
+                        <p>Select your e-commerce platform and provide API credentials for secure store access.</p>
+                    </div>
+
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label for="ec-store-type">
+                                <span class="label-text">Platform Type</span>
+                                <span class="label-required">*</span>
+                            </label>
+                            <div class="select-wrapper">
+                                <select id="ec-store-type" name="store_type" required>
+                                    <option value="shopify" {% if ec_settings and ec_settings.store_type == 'shopify' %}selected{% endif %}>Shopify</option>
+                                    <option value="woocommerce" {% if ec_settings and ec_settings.store_type == 'woocommerce' %}selected{% endif %}>WooCommerce</option>
+                                    <option value="other" {% if ec_settings and ec_settings.store_type == 'other' %}selected{% endif %}>Other / Custom</option>
+                                </select>
+                                <svg class="select-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                            <span class="help-text">Which platform powers your store?</span>
+                        </div>
+
+                        <div class="form-group span-2">
+                            <label for="ec-store-url">
+                                <span class="label-text">Store URL</span>
+                                <span class="label-required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input
+                                    type="url"
+                                    id="ec-store-url"
+                                    name="store_url"
+                                    placeholder="https://your-store.myshopify.com"
+                                    value="{{ ec_settings.store_url if ec_settings else '' }}"
+                                    required
+                                >
+                                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                </svg>
+                            </div>
+                            <span class="help-text">Include protocol (https://) and your domain</span>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-1">
+                        <div class="form-group">
+                            <label for="ec-api-key">
+                                <span class="label-text">API Key / Secret</span>
+                                <span class="label-required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input
+                                    type="password"
+                                    id="ec-api-key"
+                                    name="api_key"
+                                    placeholder="Enter or update API credentials"
+                                    value="{{ ec_settings.api_key_masked if ec_settings and ec_settings.api_key_masked else '' }}"
+                                    data-saved-masked="{{ ec_settings.api_key_masked if ec_settings and ec_settings.api_key_masked else '' }}"
+                                    autocomplete="off"
+                                >
+                                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </div>
+                            <span class="help-text">
+                                <strong>Shopify:</strong> Admin API access token | 
+                                <strong>WooCommerce:</strong> consumer_key:consumer_secret | 
+                                Leave blank to keep existing.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="submit" class="btn btn-primary btn-lg" id="ec-save-btn">
+                        <span>Save Store Settings</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="ec-test-btn" onclick="testEcommerce()">
+                        <span>Test Connection</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Security Info -->
+    <div class="security-info">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <div>
+            <strong>🔒 Security Notice</strong><br>
+            All API credentials are encrypted using industry-standard algorithms (Fernet AES-128). Tokens are never stored in plaintext and cannot be accessed after initial save.
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

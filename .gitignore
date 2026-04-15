@@ -1,0 +1,22 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment files
+.env
+
+# Flask runtime artifacts
+flask_session/*
+!flask_session/.gitkeep
+
+# Local development database (SQLite fallback)
+database/ai_chat_agent.db
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
